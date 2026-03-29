@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lương Hữu Luân - CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        line-height: 1.5;
+        color: #2c2c2c;
+        background: #f9f9f9;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* A4 Paper */
+      .cv-container {
+        width: 210mm;
+        height: 297mm;
+        margin: 10px auto;
+        padding: 12mm 18mm 18mm 18mm;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Header with Photo */
+      .header {
+        display: flex;
+        gap: 18px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .photo {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 1px solid #ddd;
+        background: #f0f0f0;
+      }
+
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .header-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .name {
+        font-family: "Lora", serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 2px;
+        letter-spacing: 0.3px;
+      }
+
+      .title {
+        font-size: 12px;
+        color: #666;
+        font-weight: 500;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .contact {
+        font-size: 10px;
+        color: #555;
+        line-height: 1.5;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px 0;
+      }
+
+      .contact span {
+        margin-right: 12px;
+      }
+
+      /* Section */
+      .section {
+        margin-bottom: 9px;
+        page-break-inside: avoid;
+      }
+
+      .section-title {
+        font-family: "Lora", serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1a1a1a;
+        text-transform: uppercase;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 3px;
+        margin-bottom: 5px;
+        letter-spacing: 0.5px;
+      }
+
+      /* Summary */
+      .summary-text {
+        font-size: 10px;
+        color: #555;
+        line-height: 1.45;
+        text-align: justify;
+        font-weight: 400;
+      }
+
+      /* Experience */
+      .experience-item {
+        margin-bottom: 7px;
+        page-break-inside: avoid;
+      }
+
+      .experience-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1px;
+      }
+
+      .position {
+        font-weight: 600;
+        color: #1a1a1a;
+        font-size: 11px;
+      }
+
+      .company {
+        font-weight: 600;
+        color: #1a1a1a;
+        font-size: 11px;
+      }
+
+      .date {
+        color: #888;
+        font-size: 9px;
+        font-weight: 500;
+      }
+
+      .job-description {
+        color: #666;
+        font-size: 10px;
+        margin-bottom: 2px;
+        font-weight: 500;
+      }
+
+      .achievements {
+        margin-left: 10px;
+        color: #555;
+        font-size: 9.5px;
+        line-height: 1.35;
+        font-weight: 400;
+      }
+
+      .achievements li {
+        margin-bottom: 1px;
+        margin-left: 8px;
+      }
+
+      /* Skills Grid */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 0;
+      }
+
+      .skill-category {
+        page-break-inside: avoid;
+      }
+
+      .skill-category-name {
+        font-weight: 600;
+        color: #1a1a1a;
+        font-size: 10px;
+        margin-bottom: 2px;
+      }
+
+      .skills-list {
+        color: #555;
+        font-size: 9.5px;
+        line-height: 1.35;
+        font-weight: 400;
+      }
+
+      /* Projects */
+      .project-item {
+        margin-bottom: 5px;
+        page-break-inside: avoid;
+      }
+
+      .project-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1px;
+      }
+
+      .project-title {
+        font-weight: 600;
+        color: #1a1a1a;
+        font-size: 11px;
+      }
+
+      .project-role {
+        color: #666;
+        font-size: 9px;
+        font-weight: 500;
+      }
+
+      .project-details {
+        color: #555;
+        font-size: 9.5px;
+        line-height: 1.35;
+        font-weight: 400;
+      }
+
+      /* Education */
+      .education-item {
+        margin-bottom: 5px;
+        page-break-inside: avoid;
+      }
+
+      .school {
+        font-weight: 600;
+        color: #1a1a1a;
+        font-size: 11px;
+      }
+
+      .degree {
+        color: #666;
+        font-size: 10px;
+        margin-bottom: 1px;
+        font-weight: 400;
+      }
+
+      .education-details {
+        color: #555;
+        font-size: 9.5px;
+        line-height: 1.35;
+        font-weight: 400;
+      }
+
+      /* Control Bar */
+      .control-bar {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        gap: 10px;
+        z-index: 1000;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-print {
+        background: #2c3e50;
+        color: white;
+      }
+
+      .btn-print:hover {
+        background: #1a252f;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-pdf {
+        background: #e74c3c;
+        color: white;
+      }
+
+      .btn-pdf:hover {
+        background: #c0392b;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-pdf:active {
+        transform: translateY(0);
+      }
+
+      /* Print */
+      @media print {
+        body {
+          background: white;
+        }
+        .cv-container {
+          margin: 0;
+          box-shadow: none;
+          height: auto;
+        }
+        .control-bar {
+          display: none;
+        }
+      }
+
+      /* Compact spacing */
+      .compact {
+        margin-bottom: 0;
+      }
+
+      /* Two column */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .two-col .section {
+        margin-bottom: 0;
+      }
+
+      strong {
+        font-weight: 600;
+      }
+
+      @media (min-width: 1200px) {
+        .cv-container {
+          transform: scale(1.5);
+          transform-origin: top center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Control Bar with Buttons -->
+    <div class="control-bar">
+      <button class="btn btn-print" onclick="printCV()">🖨️ In</button>
+      <button class="btn btn-pdf" onclick="downloadPDF()">📥 PDF</button>
+    </div>
+
+    <div class="cv-container">
+      <!-- Header with Photo -->
+      <div class="header">
+        <div class="photo">
+          <img src="avt.jpg" alt="Ảnh đại diện" />
+        </div>
+        <div class="header-info">
+          <div class="name">LƯƠNG HỮU LUÂN</div>
+          <div class="title">Backend Developer</div>
+          <div class="contact">
+            <span>Điện thoại: 0914067629</span>
+            <span>Email: luongluanmpt@gmail.com</span>
+            <span>Ngày sinh: 27/07/2001</span>
+            <span>Địa chỉ: Thủ Đức, TP.HCM</span>
+            <span>Portfolio: https://luan-resume.vercel.app</span>
+            <span>LinkedIn: https://www.linkedin.com/in/luonghuuluan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Summary -->
+      <div class="section">
+        <div class="section-title">Giới Thiệu Chung</div>
+        <p class="summary-text">
+          Backend Developer với hơn 2 năm kinh nghiệm xây dựng và vận hành các
+          hệ thống backend sử dụng ASP.NET Core. Có kinh nghiệm thiết kế và phát
+          triển RESTful APIs bám sát quy trình nghiệp vụ, triển khai cơ chế xác
+          thực và phân quyền, đồng thời tối ưu hiệu năng cơ sở dữ liệu. Luôn chú
+          trọng kiến trúc sạch, khả năng mở rộng và tính dễ bảo trì lâu dài của
+          hệ thống. Không ngừng nâng cao chuyên môn về thiết kế hệ thống và các
+          nguyên tắc kiến trúc nhằm đảm nhận nhiều trách nhiệm kỹ thuật và kỹ sư
+          hơn trong tương lai.
+        </p>
+      </div>
+
+      <!-- Professional Experience -->
+      <div class="section">
+        <div class="section-title">Kinh Nghiệm Làm Việc</div>
+
+        <div class="experience-item">
+          <div class="experience-header">
+            <div>
+              <div class="position">Backend Developer, Frontend (hỗ trợ)</div>
+              <div class="company">SN & Associate</div>
+            </div>
+            <span class="date">01/2023 – Hiện tại</span>
+          </div>
+          <div class="job-description">
+            Hospital Information System (HIS) | Quy mô team: 10 người | Sản phẩm
+            được triển khai và sử dụng tại bệnh viện nha khoa tư nhân.
+            <br />
+            <strong>Công nghệ:</strong> ASP.NET Core, C#, EF Core, MySQL,
+            Angular, RESTful APIs
+          </div>
+          <ul class="achievements">
+            <li>
+              Phát triển và bảo trì các Web APIs ASP.NET Core cho các module
+              chính quản lý bệnh viện, đảm bảo độ tin cậy trong production
+              environment.
+            </li>
+            <li>
+              Bảo trì và nâng cao hệ thống role-based authentication và
+              authorization, cải thiện permission logic để hỗ trợ các quy trình
+              vận hành thực tế.
+            </li>
+            <li>
+              Tối ưu hóa các truy vấn LINQ và database interactions để cải thiện
+              API performance.
+            </li>
+            <li>
+              Cung cấp các end-to-end features, bao gồm backend
+              API development, và Angular frontend integration khi cần thiết.
+            </li>
+          </ul>
+        </div>
+
+        <div class="experience-item">
+          <div class="experience-header">
+            <div>
+              <div class="position">Full-Stack Developer</div>
+              <div class="company">SN & Associate</div>
+            </div>
+            <span class="date">12/2022 – 09/2023</span>
+          </div>
+          <div class="job-description">
+            Thư viện điện tử Hán-Việt | Quy mô team: 4 người
+            <br />
+            <strong>Công nghệ:</strong> Django, Python, Next.js, React, Tailwind
+            CSS, RESTful APIs
+          </div>
+          <ul class="achievements">
+            <li>
+              Phát triển và bảo trì cả frontend và backend features cho ứng dụng
+              thư viện điện tử Hán Việt.
+            </li>
+            <li>
+              Xây dựng RESTful APIs bằng Django để xử lý tìm từ điển tiếng Hán việt,
+              truy xuất kí tự tiếng Hán theo văn tự, bộ thủ, nét viết, phiên âm.
+            </li>
+            <li>
+              Triển khai reusable UI components bằng Next.js và Tailwind CSS để
+              đảm bảo maintainable và scalable frontend architecture.
+            </li>
+            <li>
+              Triễn khai 3D animation flipbook để xem các bộ sách, truyện tiếng Hán Việt, phát triễn animation thứ tự nét viết để hưỡng dẫn viết chữ Hán Việt
+            </li>
+            <li>
+              Tham gia bug fixing, và performance improvements để nâng
+              cao system stability.
+            </li>
+          </ul>
+        </div>
+
+        <div class="experience-item">
+          <div class="experience-header">
+            <div>
+              <div class="position">
+                Frontend Developer (Đồ án tốt nghiệp)
+              </div>
+              <div class="company">Đại Học Nông Lâm – TP.HCM</div>
+            </div>
+            <span class="date">04/2023 – 07/2023</span>
+          </div>
+          <div class="job-description">
+            Website tuyển dụng việc làm cho sinh viên– Dự án đồ án học tập được lưu trữ
+            trong thư viện đại học | Quy mô team: 2 người
+            <br />
+            <strong>Công nghệ:</strong> ReactJS, Redux Toolkit, Axios, Java,
+            Spring Boot, Shopizer
+          </div>
+          <ul class="achievements">
+            <li>
+              Phát triển frontend features cho nền tảng tuyển dụng việt làm,
+              bao gồm job posting và CV creation interfaces.
+            </li>
+            <li>
+              Tích hợp ReactJS frontend với RESTful APIs được xây dựng bằng
+              Spring Boot.
+            </li>
+            <li>
+              Triển khai authentication flows và client-side data filtering
+              logic.
+            </li>
+            <li>
+              Cộng tác với backend team để align API structures và đảm bảo
+              consistent data handling.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Two Column Layout -->
+      <div class="two-col">
+        <!-- Skills -->
+        <div class="section compact">
+          <div class="section-title">Kỹ Năng Kỹ Thuật</div>
+          <div class="skills-grid">
+            <div class="skill-category">
+              <div class="skill-category-name">Backend</div>
+              <div class="skills-list">
+                ASP.NET Core, C#, RESTful API, Entity Framework Core, Clean
+                Architecture, Repository Pattern
+              </div>
+            </div>
+            <div class="skill-category">
+              <div class="skill-category-name">Frontend</div>
+              <div class="skills-list">
+                React, TypeScript, Next.js, Angular, Tailwind CSS
+              </div>
+            </div>
+            <div class="skill-category">
+              <div class="skill-category-name">Database</div>
+              <div class="skills-list">
+                SQL Server, MySQL, PostgreSQL, Query Optimization
+              </div>
+            </div>
+            <div class="skill-category">
+              <div class="skill-category-name">Tools</div>
+              <div class="skills-list">Git, Docker, Linux, Postman</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section compact">
+          <div class="section-title">Học Vấn</div>
+          <div class="education-item">
+            <div class="school">Đại Học Nông Lâm (NLU)</div>
+            <div class="degree">Kỹ Sư Công Nghệ Thông Tin</div>
+            <div class="education-details">
+              <strong>Tốt nghiệp:</strong> 03/2024 |
+              <strong>GPA:</strong> 3.11/4.0<br />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Projects -->
+      <div class="section">
+        <div class="section-title">Dự Án Nổi Bật</div>
+
+        <div class="project-item">
+          <div class="project-header">
+            <div>
+              <div class="project-title">Hospital Information System (HIS)</div>
+              <div class="project-role">
+                Backend Developer – 01/2023 đến Hiện tại
+              </div>
+            </div>
+          </div>
+          <div class="project-details">
+            Hospital management system hỗ trợ các core modules như patient
+            records, clinical sheets, accounting, và role-based access control.
+            Thiết kế và phát triển hơn 15 RESTful APIs, triển khai JWT-based
+            authentication, tối ưu hóa SQL queries, và áp dụng Clean
+            Architecture để cải thiện maintainability.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-header">
+            <div>
+              <div class="project-title">Thư viện điện tử Hán-Việt (ECEPVN)</div>
+              <div class="project-role">
+                Full-Stack Developer (Next.js + Django) – 12/2022 đến 09/2023
+              </div>
+            </div>
+          </div>
+          <div class="project-details">
+            Thư viện điện tử Hán-Việt với full-text search
+            capability, Lưu trữ sách Hán Việt và tra cứu kí tự Hán Việt. Phát triển backend APIs bằng Django và tích hợp frontend
+            bằng Next.js.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // In CV
+      function printCV() {
+        window.print();
+      }
+
+      // Tải PDF - Tối ưu hóa để sửa lỗi text đậm
+      function downloadPDF() {
+        const element = document.querySelector(".cv-container");
+        const originalTransform = element.style.transform;
+        element.style.transform = "none";
+        const opt = {
+          margin: 0,
+          filename: "CV_Luong_Huu_Luan.pdf",
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            allowTaint: true,
+            backgroundColor: "#ffffff",
+          },
+          jsPDF: {
+            format: "a4",
+            orientation: "portrait",
+            compress: false,
+          },
+        };
+
+        html2pdf()
+          .set(opt)
+          .from(element)
+          .save()
+          .then(() => {
+            element.style.transform = originalTransform;
+          })
+          .catch(function (error) {
+            console.error("PDF Error:", error);
+            alert("Lỗi khi tạo PDF. Vui lòng sử dụng tính năng In thay thế.");
+          });
+      }
+    </script>
+  </body>
+</html>
